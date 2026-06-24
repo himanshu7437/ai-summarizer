@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Reset ─────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #0B0F19;
+  color: #F9FAFB;
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ─── Custom Scrollbar ───────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #111827;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.5);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7C3AED;
+}
+
+/* ─── Glass Card ─────────────────────────── */
+.glass-card {
+  background: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+}
+
+/* ─── Gradient Text ──────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #7C3AED 0%, #06B6D4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-warm {
+  background: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Shimmer Skeleton ───────────────────── */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.03) 0%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0.03) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* ─── Glow Effects ───────────────────────── */
+.glow-primary {
+  box-shadow: 0 0 30px rgba(124, 58, 237, 0.3), 0 0 60px rgba(124, 58, 237, 0.1);
+}
+
+.glow-accent {
+  box-shadow: 0 0 30px rgba(6, 182, 212, 0.3), 0 0 60px rgba(6, 182, 212, 0.1);
+}
+
+/* ─── Mesh Background ────────────────────── */
+.mesh-bg {
+  background-color: #0B0F19;
+  background-image:
+    radial-gradient(at 20% 20%, rgba(124, 58, 237, 0.12) 0px, transparent 50%),
+    radial-gradient(at 80% 80%, rgba(6, 182, 212, 0.08) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(124, 58, 237, 0.05) 0px, transparent 70%);
+}
+
+/* ─── Interactive States ─────────────────── */
+.btn-primary {
+  @apply bg-primary hover:bg-primary-light text-white font-semibold px-6 py-3 rounded-xl 
+         transition-all duration-200 hover:shadow-glow-primary hover:-translate-y-0.5 
+         active:translate-y-0 active:shadow-none;
+}
+
+.btn-secondary {
+  @apply bg-transparent border border-border-strong hover:border-primary text-text 
+         font-semibold px-6 py-3 rounded-xl transition-all duration-200 
+         hover:bg-primary-muted hover:-translate-y-0.5;
+}
+
+.btn-accent {
+  @apply bg-accent hover:bg-accent-light text-bg font-semibold px-6 py-3 rounded-xl 
+         transition-all duration-200 hover:shadow-glow-accent hover:-translate-y-0.5;
+}
+
+.input-field {
+  @apply bg-bg-elevated border border-border hover:border-border-strong focus:border-primary 
+         text-text placeholder-text-subtle rounded-xl px-4 py-3 w-full 
+         outline-none transition-all duration-200 focus:ring-2 focus:ring-primary/20;
+}
+
+/* ─── Card Hover ─────────────────────────── */
+.card-hover {
+  @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover hover:border-border-strong;
+}
+
+/* ─── Page Transitions ───────────────────── */
+.page-enter {
+  animation: slideUp 0.4s ease-out;
+}
+
+/* ─── Badge ──────────────────────────────── */
+.badge {
+  @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold;
+}
+
+/* ─── Tooltip ────────────────────────────── */
+[data-tooltip] {
+  position: relative;
+}
+[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a2235;
+  color: #F9FAFB;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  border: 1px solid rgba(255,255,255,0.1);
+  pointer-events: none;
+  z-index: 50;
+}
